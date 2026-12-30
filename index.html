@@ -562,7 +562,112 @@ dialog.onePay{color:#edf3ff;background:#18283e;border:1px solid #405777;border-r
 .backup-body #backupInfo{margin:0;color:#c4dcfa;white-space:pre-line}
 .backup-body #import:disabled{opacity:.55}
 .backup-body #reset{background:transparent;border:1px solid #904455;color:#ffb5bb}
-</style><div class="budget-lock-toast" id="budgetLockToast" role="status" aria-live="polite" hidden></div><main class="card-grid-app"><h1>Paycheck Budget <small style="font-size:11px">v1.45</small></h1>
+ 
+html:has(#paychecksSection[open]),body:has(#paychecksSection[open]){overflow:hidden!important}
+body:has(#paychecksSection[open]) main.card-grid-app>*:not(#paychecksSection){display:none!important}
+body main.card-grid-app #paychecksSection[open]{position:fixed!important;inset:0!important;height:100vh!important;height:100dvh!important;max-height:none!important;width:100%!important;max-width:none!important;border:0!important;margin:0!important;border-radius:0!important;z-index:500;background:#0d1420!important;overflow:hidden!important;padding:0!important;transform:none!important}
+body #paychecksSection[open]>summary{display:none!important}
+body main.card-grid-app #paychecksSection[open]>.paycheck-accordion-body{display:flex!important;flex-direction:column;height:100vh;height:100dvh;padding:max(5px,env(safe-area-inset-top)) 8px max(4px,env(safe-area-inset-bottom))!important;max-width:940px;margin:auto;overflow:auto}
+#paychecksSection .focusHead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:46px;border-bottom:1px solid #29394f;font-size:clamp(14px,4vw,18px)}
+#paychecksSection #exitBills,#paychecksSection #budgetLockToggle{background:none!important;border:0!important;font-size:14px!important;color:#91bfff!important;min-height:44px;padding:0 5px!important;justify-self:start}
+#lockSlot{justify-self:end}
+#paychecksSection #budgetLockBar{padding:0;background:none;border:none;margin:0}
+#paychecksSection .budget-lock-copy,#paychecksSection #paycheckBoardTitle,#paychecksSection .finance-head{display:none!important}
+#paychecksSection .board-heading{order:1;display:flex!important;align-items:center;justify-content:center!important;margin:0!important;padding:0!important}
+#paychecksSection .calendar-nav{display:grid!important;grid-template-columns:1fr 1fr 1fr;width:100%;gap:3px!important;margin:0!important}
+#paychecksSection .calendar-nav button{min-width:0!important;width:auto!important;padding:4px!important;background:transparent!important;font-size:13px!important;min-height:40px!important;color:#b9d7ff!important}
+#earlier{grid-area:1/1}#later{grid-area:1/3}
+#paychecksSection #backCurrent{grid-area:1/2}
+#paychecksSection #cycleIndicator{order:2;justify-content:center;font-size:11px!important;padding:5px!important;margin:0!important;min-height:28px}
+#paychecksSection #forecastToggle{order:3;display:flex;align-items:center;justify-content:space-between;background:none;color:#bed4ed;font-size:12px;font-weight:600;padding:6px;min-height:39px;text-align:left}
+#forecastToggle:after{content:"⌄";font-size:17px}#forecastToggle[aria-expanded=true]:after{transform:rotate(180deg)}
+#paychecksSection #forecastToggle.warn{color:#ffb5b5}
+#paychecksSection #forecastPanel{order:4;flex:none}
+#paychecksSection #forecastPanel[hidden],#paychecksSection #budgetLockBar[hidden],#paychecksSection #backCurrent[hidden]{display:none!important}
+body #paychecksSection #board{order:5;flex:1 1 0%!important;overflow:auto;min-height:190px;align-content:start;overscroll-behavior:contain;gap:6px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body #paychecksSection #board>.panel{min-width:0;overflow:visible!important;margin:0!important;padding:0 6px 6px!important}
+body #paychecksSection #board>.panel:only-child{grid-column:1/-1}
+body #paychecksSection #board>.panel h2{background:#192437;position:sticky;top:0;z-index:2;padding:8px 0 6px;margin:0!important;text-align:center;font-size:13px!important;border-radius:8px}
+body #paychecksSection #board .summary{display:grid!important;gap:2px;text-align:center;font-size:11px!important;margin:6px 0!important}
+body #paychecksSection #board .summary strong{font-size:14px;color:#9ce4bb}
+body #paychecksSection #board .summary strong.shortfall{color:#ffa5ac}
+body #paychecksSection #board .pay-tools{display:grid!important;grid-template-columns:1fr 1fr;gap:4px!important;margin:5px 0!important}
+body #paychecksSection #board .pay-tools button{padding:3px!important;white-space:normal;font-size:11px!important;min-height:34px!important}
+body #paychecksSection #board .pay-tools button:nth-child(n+3):disabled{display:none!important}
+body #paychecksSection #board .pay-tools button:nth-child(n+3){grid-column:1/-1}
+body #paychecksSection #board .tileheader{align-items:center!important;min-height:21px!important}
+body #paychecksSection #board .tileheader strong,body #paychecksSection #board .tileheader b{font-size:12px!important}
+body #paychecksSection #board .tile-due{font-size:10px!important;margin-left:20px!important}
+body #paychecksSection #board .bulk-check{color-scheme:dark;accent-color:#79b8ff;height:17px!important;width:17px!important;flex-basis:17px!important}
+body #paychecksSection #board .tileactions button{min-height:35px!important;min-width:34px;font-size:12px!important}
+body #paychecksSection #board .tile{min-height:46px;overflow-wrap:anywhere}
+@media(max-width:365px){body #paychecksSection #board .tileheader{flex-wrap:wrap}body #paychecksSection #board .tileheader b{order:4;flex-basis:100%;padding-left:20px}body #paychecksSection #board .tileheader strong{font-size:11px!important}}
+
+#paychecksSection #forecastToggle{display:block;flex:none;background:linear-gradient(122deg,#1c3350,#15273e);border:1px solid #345575;border-radius:14px;color:#f1f6ff;padding:10px 0 12px;margin:6px 0 8px;font-variant-numeric:tabular-nums}
+#forecastToggle:after{display:none}
+#forecastToggle .ft{display:flex;align-items:center;gap:7px;padding:0 12px;font-size:15px;letter-spacing:-.2px}
+.ft svg{color:#92c1ff;flex:none}
+.ft small{display:flex;align-items:center;gap:6px;margin-left:auto;color:#acd0ff;font-size:12px;font-weight:500}
+.ft small:after{content:'';width:6px;height:6px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.5px 1.5px 0;margin:-3px 2px 0 0}
+[aria-expanded=true] .ft small:after{transform:rotate(225deg);margin-top:4px}
+#forePair{display:grid;grid-template-columns:1fr 1fr;margin-top:10px}
+.foreCol{min-width:0;padding:0 13px;display:grid;gap:3px}
+.foreCol+.foreCol{border-left:1px solid #39536c}
+.foreCol>span{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
+.foreCol .foreDate{justify-content:space-between;font-size:11px;color:#c1d1e4;font-weight:500}
+.foreCol b{font-size:clamp(17px,5vw,22px);color:#94edc3;letter-spacing:-.6px;overflow-wrap:anywhere}
+.foreCol em{font-style:normal;font-size:12px;color:#adcfcd}
+.foreCol i{margin-top:3px;background:#364e68;height:5px;border-radius:4px;overflow:hidden}
+.foreCol i:before{content:'';display:block;height:100%;width:var(--spent);background:#81baff;border-radius:inherit}
+.foreCol.loss b,.foreCol.loss em,.foreCol.loss .foreDate{color:#ffaca9}
+.foreCol.loss i:before{background:#ff8c89}
+.foreCol .unknown{font-size:11px;color:#ffd799}
+#paychecksSection #forecastToggle.warn{border-color:#a26369;color:white}
+#paychecksSection #forecastPanel{max-height:34dvh;overflow:auto}
+@media(max-width:360px){.foreCol{padding:0 8px}.foreCol .foreDate{font-size:10px}.ft svg{display:none}}
+
+body main.card-grid-app #paychecksSection[open]>.paycheck-accordion-body,body #paychecksSection #board{overflow:hidden!important;min-height:0!important}
+body #paychecksSection #board{align-items:start!important}
+body #paychecksSection #board .tile[hidden],#billPager[hidden]{display:none!important}
+body #paychecksSection #board .tile{margin:0 0 4px!important;min-height:43px;padding:4px!important}
+body #paychecksSection #board .drop{display:flow-root;min-height:0!important}
+body #paychecksSection #board .tileheader{min-height:19px!important}
+body #paychecksSection #board button.editPay{display:flex!important;justify-content:space-between;align-items:center;padding:5px!important;min-height:38px!important;margin:0!important;flex-wrap:wrap}
+body #paychecksSection #board button.editPay span{font-size:11px}
+body #paychecksSection #board .summary{margin:3px 0!important}
+body #paychecksSection #board .pay-tools{margin:4px 0!important}
+body #paychecksSection #board>.panel h2{font-size:12px!important;padding:4px 0!important}
+body #paychecksSection #board .pay-tools button:nth-child(n+3){grid-column:auto;font-size:10px!important}
+body #paychecksSection #forecastToggle{margin:4px 0 5px;padding:7px 0 9px}
+#forePair{margin-top:5px}
+#billPager{display:flex;align-items:center;justify-content:space-between;order:6;flex:none;height:44px;gap:4px;font-size:13px;font-weight:600;color:#dcecff}
+#billPager button{background:transparent;color:#95c6ff;min-height:44px;font-size:14px;padding:5px 8px}
+#billPager button:disabled{opacity:.4}
+dialog.popBill{width:min(94vw,380px);background:#16253a;color:#eef6ff;padding:14px;border-radius:15px;border:1px solid #46668a}
+.popBill::backdrop{background:#0009}
+.popBill header{display:flex;align-items:center;justify-content:space-between;gap:6px;overflow-wrap:anywhere}
+.popBill button{min-height:42px;font-size:14px}
+.popBill .tileactions{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+.popBill .tileactions button{font-size:14px!important}
+.popBill .tileactions button:first-child:nth-last-child(3){grid-column:1/-1}
+.popBill #forecastPanel{margin:6px 0 0!important;padding:10px!important}
+.popBill .finance-head{display:none}
+@media(max-height:740px){
+body #paychecksSection #board .tile{min-height:39px!important}
+body #paychecksSection .focusHead{min-height:36px}
+body #paychecksSection #forecastToggle .ft{font-size:13px}
+.foreCol b{font-size:16px}
+}
+@media(max-height:540px){
+body #paychecksSection .focusHead,body #paychecksSection #budgetLockToggle,body #paychecksSection #exitBills,body #paychecksSection .calendar-nav button{min-height:30px!important}
+body #paychecksSection #cycleIndicator,body #paychecksSection #board .summary,.foreCol i,body #paychecksSection #board>.panel h2{display:none!important}
+body #paychecksSection #forecastToggle{padding:3px 0}
+body #paychecksSection #board .pay-tools{display:flex!important;flex-wrap:nowrap!important}
+body #paychecksSection #board .pay-tools button{min-height:25px!important}
+body #paychecksSection #board button.editPay{min-height:28px!important}
+#billPager{height:34px}
+}
+</style><div class="budget-lock-toast" id="budgetLockToast" role="status" aria-live="polite" hidden></div><main class="card-grid-app"><h1>Paycheck Budget <small style="font-size:11px">v1.48</small></h1>
 <div class="summary-flip-shell" id="summaryFlipShell"><div class="summary-flip-inner"><section class="cycle-overview flip-face flip-front" id="cycleOverview" aria-label="Current paycheck summary" aria-live="polite" role="button" tabindex="0" aria-pressed="false" title="Tap to see payday insights">
 <h2>Paycheck Summary <span class="flip-hint">Tap to flip ↻</span></h2><div class="cycle-overview-status">Current Pay Cycle</div><div class="cycle-overview-dates" id="overviewDates">Enter your payday to get started</div>
 <div class="cycle-overview-amounts"><div class="cycle-overview-line"><span>Total Income</span><strong id="overviewIncome">—</strong></div><div class="cycle-overview-line"><span>Total Bills</span><strong id="overviewBills">—</strong></div><div class="cycle-overview-line remaining"><span>Remaining</span><strong id="overviewRemaining">—</strong></div></div>
@@ -576,10 +681,12 @@ dialog.onePay{color:#edf3ff;background:#18283e;border:1px solid #405777;border-r
   <div class="three-payday-row" id="threePaydayRow"></div>
   <div class="three-footer"><div class="three-footer-note"><span aria-hidden="true">ⓘ</span> This is an extra payday, not necessarily extra spending money.</div><details class="three-details"><summary>12-month outlook <span class="three-chevron">⌄</span></summary><div id="threeMonths" class="three-months"></div></details></div>
 </section></div></section></div></div>
-<details class="panel paycheck-accordion" id="paychecksSection"><summary><span class="card-icon"><svg class="card-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="15" rx="3"/><path d="M3 9V6a3 3 0 0 1 3-3h12m-3 11h6"/><circle cx="16" cy="14" r="1"/></svg></span><span class="card-copy"><strong>Paychecks & bills</strong><span class="card-description">Manage bills for each paycheck</span></span><span class="card-arrow" aria-hidden="true"></span></summary><div class="paycheck-accordion-body"><section class="panel finance-panel" id="forecastPanel"><div class="finance-head"><div><h2>Paycheck forecast</h2></div></div><div id="forecastStatus" role="status" aria-live="polite"></div><div id="forecastRows"></div><p class="finance-note">Based on scheduled bills; missing variable amounts are excluded.</p></section><div class="board-heading"><h2 id="paycheckBoardTitle">Both paychecks</h2><div class="calendar-nav"><button class="alt" id="backCurrent" hidden>↩ Today</button><button class="alt" id="earlier">← Earlier</button><button class="alt" id="later">Later →</button></div></div><div class="cycle-indicator" id="cycleIndicator" role="status" aria-live="polite"></div>
+<details class="panel paycheck-accordion" id="paychecksSection"><summary><span class="card-icon"><svg class="card-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="15" rx="3"/><path d="M3 9V6a3 3 0 0 1 3-3h12m-3 11h6"/><circle cx="16" cy="14" r="1"/></svg></span><span class="card-copy"><strong>Paychecks & bills</strong><span class="card-description">Manage bills for each paycheck</span></span><span class="card-arrow" aria-hidden="true"></span></summary><div class="paycheck-accordion-body"><div class="focusHead"><button id="exitBills">‹ Back</button><strong>Paychecks &amp; bills</strong><div id="lockSlot"></div></div>
+<button id="forecastToggle" aria-expanded="false" aria-controls="forecastPanel"><span class="ft"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v16h18M6 14l5-5 4 3 6-7m-5 0h5v5"/></svg>Paycheck forecast<small id="foreMore">Details</small></span><span id="forePair"></span></button>
+<section class="panel finance-panel" id="forecastPanel" hidden><div class="finance-head"><div><h2>Paycheck forecast</h2></div></div><div id="forecastStatus" role="status" aria-live="polite"></div><div id="forecastRows"></div><p class="finance-note">Based on scheduled bills; missing variable amounts are excluded.</p></section><div class="board-heading"><h2 id="paycheckBoardTitle">Both paychecks</h2><div class="calendar-nav"><button class="alt" id="backCurrent" hidden>↩ Today</button><button class="alt" id="earlier">← Earlier</button><button class="alt" id="later">Later →</button></div></div><div class="cycle-indicator" id="cycleIndicator" role="status" aria-live="polite"></div>
 <div class="budget-lock-bar" id="budgetLockBar" hidden><div class="budget-lock-copy"><strong id="budgetLockStatus">Pay cycle is editable</strong><small id="budgetLockDescription">Lock these paychecks when you're done.</small></div><button type="button" id="budgetLockToggle" class="budget-lock-button">Lock pay cycle</button></div>
 <div class="mobile-tabs" id="mobileTabs" aria-label="Choose paycheck"><button type="button" id="tab0" class="active">Paycheck 1</button><button type="button" id="tab1" class="alt">Paycheck 2</button></div>
-<div id="board"></div></div></details>
+<div id="board"></div><nav id="billPager" hidden aria-label="Bill pages"><button id="prevBills">‹ Previous</button><span id="pageCount" aria-live="polite"></span><button id="nextBills">Next ›</button></nav></div></details>
 
 <details class="panel collapsible" id="setupSection"><summary><span class="card-icon"><svg class="card-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10 2.1 2.1m0-14.2L17 7m-10 10-2.1 2.1"/></svg></span><span class="card-copy"><strong>Paycheck setup</strong><span class="card-description">Set payday, income and frequency</span></span><span class="card-arrow" aria-hidden="true"></span></summary><div class="section-content"><div class="fields"><label>Next payday<input id="payday" type="date"></label><label>Take-home per paycheck ($)<input id="income" type="number" step=".01" placeholder="Optional"></label><label>Pay frequency<select id="freq"><option value="14">Every 2 weeks</option><option value="7">Weekly</option><option value="month">Monthly</option></select></label></div><p class="locked-settings-note" id="lockedSettingsNote" hidden>Paycheck setup is protected while any paychecks are locked. Unlock them before changing income or the pay schedule.</p></div></details>
 <details class="panel collapsible" id="addSection"><summary><span class="card-icon"><svg class="card-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span><span class="card-copy"><strong>Add a bill</strong><span class="card-description">Create a bill or change its due date</span></span><span class="card-arrow" aria-hidden="true"></span></summary><div class="section-content"><div class="fields"><label>Bill name<input id="billname" placeholder="e.g. Rent"></label><label>Amount ($)<input id="amount" type="number" step=".01" placeholder="Optional"></label><label>Due day (1–31)<input id="day" type="number" min="1" max="31" placeholder="e.g. 15"></label><label>Amount behavior<select id="amountType"><option value="fixed">Fixed — carry amount forward</option><option value="variable">Variable — enter each occurrence</option></select></label><label>Repeats<select id="repeat"><option value="monthly">Monthly</option><option value="once">One time</option><option value="6months">Every 6 months</option><option value="yearly">Yearly</option></select></label><label>First due date<input id="first" type="date"></label></div><p><button type="button" id="add">+ Add bill</button> <button type="button" class="alt" id="cancel" hidden>Cancel edit</button></p><div class="banner" id="notice" role="status"></div></div></details>
@@ -692,7 +799,7 @@ function renderBudgetLock(pids,unpaidCount){
  bar.classList.toggle('is-locked',allLocked);
  status.textContent=allLocked?'Pay cycle locked':locked?'Partially locked · '+locked+' of '+total:'Pay cycle is editable';
  description.textContent=allLocked?'Bills, amounts and payments are protected.':locked?'Lock the remaining paycheck or unlock both.': 'Lock these paychecks when you finish paying your bills.';
- button.textContent=allLocked?'Unlock pay cycle':'Lock pay cycle';
+ button.textContent=allLocked?'Unlock':'Lock';
  button.setAttribute('aria-label',(allLocked?'Unlock':'Lock')+' '+total+' displayed paycheck'+(total===1?'':'s'));
  button.onclick=()=>{
   if(allLocked){
@@ -761,7 +868,7 @@ function shiftReportMonth(delta){
 }
 $('reportPrev').onclick=()=>shiftReportMonth(-1);
 $('reportNext').onclick=()=>shiftReportMonth(1);
-function renderFinance(){
+function renderFinance(){drawForecast([]);
  const status=$('forecastStatus'),rows=$('forecastRows');status.replaceChildren();rows.replaceChildren();
  const pays=dates(),today=new Date();today.setHours(12,0,0,0);
  if(!pays.length){status.textContent='Set your next payday and take-home pay to see your forecast.';renderMonthlyReport();return}
@@ -781,7 +888,7 @@ function renderFinance(){
   const income=Number(payFor(pid))+Number(s.bonuses[pid]||0);
   forecast.push({p,income,known,left:income-known,unknown});
  }
- const deficit=forecast.filter(f=>f.left<0);
+ drawForecast(forecast);const deficit=forecast.filter(f=>f.left<0);
  const alert=document.createElement('div');alert.className=deficit.length?'finance-alert':'finance-ok';
  alert.textContent=deficit.length?deficit.length+' of these 2 paychecks may have bills exceeding income.':'No known shortfalls in these 2 paychecks.';
  status.append(alert);
@@ -948,7 +1055,7 @@ function payFor(pid){return s.payOverrides?.[pid]??s.income}
 function payButton(pid,p,locked){
  const btn=document.createElement('button'),custom=s.payOverrides?.[pid]!=null;
  btn.className='editPay';btn.disabled=locked;btn.dataset.custom=custom;
- btn.innerHTML='<span>'+(custom?'Adjusted pay':'Take-home pay')+'</span><b>'+ (payFor(pid)===''?'Set amount':money(payFor(pid)))+'</b>'+(locked?'':'<small>Edit</small>');
+ btn.innerHTML='<span>'+(custom?'Adjusted':'Pay')+'</span><b>'+ (payFor(pid)===''?'Set amount':money(payFor(pid)))+'</b>'+(locked?'':'<small>Edit</small>');
  btn.setAttribute('aria-label',(locked?'Locked':'Edit')+' paycheck '+pid+' '+money(payFor(pid)));
  btn.onclick=()=>{
  if(isPaycheckLocked(pid))return;
@@ -964,7 +1071,7 @@ function payButton(pid,p,locked){
  d.showModal();input.select()
  };return btn
 }
-function render(){
+function render(){closePop();queueFit();
 renderCycleOverview();
 renderThreePaycheckDetector();
 $('payday').value=s.payday;$('income').value=s.income;$('freq').value=s.freq;
@@ -977,9 +1084,9 @@ let today=new Date();today.setHours(12,0,0,0);
 let anchor=pays.findIndex((p,i)=>p<=today&&pays[i+1]>today);if(anchor<0)anchor=pays.findIndex(p=>p>=today);anchor=Math.max(0,anchor);
 let selectedIndices=selectedMonth?pays.map((p,i)=>monthKey(p)===selectedMonth?i:-1).filter(i=>i>=0):[];
 let first=selectedIndices.length?selectedIndices[0]:Math.max(0,Math.min(pays.length-4,anchor+offset));
-let visibleCount=selectedIndices.length?selectedIndices.length:2;
-if(selectedPayday){let hit=pays.findIndex(p=>iso(p)===selectedPayday);if(hit>=0){first=hit;visibleCount=1}}
-let chosen=pays.slice(first,first+visibleCount+1);
+let visibleCount=2;
+if(selectedPayday){let hit=pays.findIndex(p=>iso(p)===selectedPayday);if(hit>=0){first=hit;visibleCount=2}}
+if(selectedMonth)offset=first-anchor;let chosen=pays.slice(first,first+visibleCount+1);
 
 const shownPids=chosen.slice(0,visibleCount).map(iso);
 const shownUnpaid=shownPids.reduce((n,pid,i)=>{const begin=chosen[i],end=chosen[i+1]||plus(begin,Number(s.freq)||14);return n+itemsForPaycheck(pid).filter(x=>!occurrencePaid(x)).length},0);
@@ -1002,7 +1109,7 @@ if(locked){const pill=document.createElement('span');pill.className='budget-lock
 let total=items.reduce((n,x)=>n+(Number(occurrenceAmount(x))||0),0);
 let bonus=Number(s.bonuses[pid]||0); // Per-paycheck only; no automatic quarterly recurrence
 let sum=document.createElement('div');sum.className='summary';
-sum.innerHTML='';const summaryLabel=document.createElement('span');summaryLabel.textContent='Bills '+money(total)+' · Extra '+money(bonus);const remainingLabel=document.createElement('strong');remainingLabel.textContent='Left '+(payFor(pid)===''?'—':money(Number(payFor(pid))+bonus-total));if(payFor(pid)!==''&&Number(payFor(pid))+bonus-total<0)remainingLabel.className='shortfall';sum.append(summaryLabel,remainingLabel);
+sum.innerHTML='';const summaryLabel=document.createElement('span');summaryLabel.textContent='Bills '+money(total)+(bonus?' · Extra '+money(bonus):'');const remainingLabel=document.createElement('strong');remainingLabel.textContent='Left '+(payFor(pid)===''?'—':money(Number(payFor(pid))+bonus-total));if(payFor(pid)!==''&&Number(payFor(pid))+bonus-total<0)remainingLabel.className='shortfall';sum.append(summaryLabel);if(visibleCount!==2||shownPids.some(key=>payFor(key)===''))sum.append(remainingLabel);
 card.append(h,payButton(pid,p,locked),sum);
 let tools=document.createElement('div');tools.className='pay-tools';
 let bonusBtn=document.createElement('button');bonusBtn.className='alt';bonusBtn.textContent='Extra income';
@@ -1014,11 +1121,11 @@ let bonusSave=document.createElement('button');bonusSave.type='button';bonusSave
 let bonusRemove=document.createElement('button');bonusRemove.type='button';bonusRemove.className='alt';bonusRemove.textContent='Remove';
 let bonusCancel=document.createElement('button');bonusCancel.type='button';bonusCancel.className='alt';bonusCancel.textContent='Cancel';
 bonusEditor.append(bonusLabel,bonusSave,bonusRemove,bonusCancel);
-bonusBtn.disabled=locked;bonusBtn.onclick=()=>{if(isPaycheckLocked(pid)){lockedNotice();return}bonusEditor.hidden=!bonusEditor.hidden;if(!bonusEditor.hidden)bonusInput.focus()};
+bonusBtn.disabled=locked;bonusBtn.onclick=()=>{if(isPaycheckLocked(pid)){lockedNotice();return}popBill('Extra income',bonusEditor);bonusInput.focus()};
 bonusSave.onclick=()=>{if(isPaycheckLocked(pid)){lockedNotice();return}const raw=bonusInput.value.trim();const amount=Number(raw);if(raw===''||!Number.isFinite(amount)||amount<0){bonusInput.setCustomValidity('Enter a valid amount of zero or more.');bonusInput.reportValidity();return;}bonusInput.setCustomValidity('');s.bonuses[pid]=amount;save();render();const message=document.createElement('div');message.className='extra-saved';message.setAttribute('role','status');message.textContent='✓ Saved '+money(amount)+' extra income for '+fmt(p);const matching=[...document.querySelectorAll('.panel')].find(el=>el.querySelector('h2')?.textContent==='Paycheck '+fmt(p));if(matching){matching.insertBefore(message,matching.querySelector('.pay-tools'));} };
 bonusInput.oninput=()=>bonusInput.setCustomValidity('');
 bonusRemove.onclick=()=>{if(isPaycheckLocked(pid)){lockedNotice();return}delete s.bonuses[pid];save();render()};
-bonusCancel.onclick=()=>{bonusEditor.hidden=true};
+bonusCancel.onclick=()=>closePop();
 let selectAll=document.createElement('button');selectAll.className='alt';selectAll.textContent=items.length&&items.every(x=>bulkSelected.has(x.k))?'Deselect all':'Select all';
 selectAll.disabled=locked;selectAll.onclick=()=>{if(isPaycheckLocked(pid)){lockedNotice();return}if(items.every(x=>bulkSelected.has(x.k)))items.forEach(x=>bulkSelected.delete(x.k));else items.forEach(x=>bulkSelected.add(x.k));render()};
 let selectedPaid=document.createElement('button');selectedPaid.className='alt';selectedPaid.textContent='Mark as Paid';selectedPaid.disabled=locked||!items.some(x=>bulkSelected.has(x.k)&&!s.paid[x.k]);
@@ -1034,7 +1141,7 @@ let header=document.createElement('div');header.className='tileheader';
 header.setAttribute('role','button');header.tabIndex=0;
 header.setAttribute('aria-expanded',String(expandedTile===x.k));
 header.setAttribute('aria-label','Toggle controls for '+x.b.name);
-header.onclick=e=>{if(e.target===select)return;expandedTile=expandedTile===x.k?null:x.k;render()};
+header.onclick=e=>{if(e.target===select)return;popBill(x.b.name+' · '+money(occurrenceAmount(x)),actions)};
 header.onkeydown=e=>{if(e.target===select)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();header.click()}};let name=document.createElement('strong');name.textContent=x.b.name;let amt=document.createElement('b');amt.textContent=money(occurrenceAmount(x));let chevron=document.createElement('span');chevron.className='tile-chevron';chevron.textContent='⌄';header.append(select,name,amt,chevron);let sub=document.createElement('small');sub.className='tile-due';sub.textContent='Due '+fmt(x.d);let actions=document.createElement('div');actions.className='tileactions';
 if(x.b.amountType==='variable'){let editAmount=document.createElement('button');editAmount.className='alt';editAmount.textContent=occurrenceAmount(x)===null?'＋ Enter amount':'✎ Edit amount';editAmount.disabled=locked;editAmount.onclick=()=>{if(isPaycheckLocked(pid)){lockedNotice();return}let current=occurrenceAmount(x);let entered=prompt('Amount for '+x.b.name+' due '+fmt(x.d)+' (leave blank to clear):',current===null?'':String(current));if(entered===null)return;let val=entered.trim().replace(/^\$/,'').replace(/,/g,'');if(val!==''&&(!Number.isFinite(Number(val))||Number(val)<0)){alert('Enter a valid nonnegative amount.');return}s.occurrenceAmounts[x.k]=val===''?null:Number(val);save();render()};actions.append(editAmount)}
 let paid=document.createElement('button');paid.className='alt';paid.textContent=occurrencePaid(x)?'Mark unpaid':'Mark paid';paid.disabled=locked;paid.onclick=()=>{if(isPaycheckLocked(pid)){lockedNotice();return}s.paid[x.k]=!s.paid[x.k];save();render()};
@@ -1233,6 +1340,63 @@ function installHorizontalCalendars(){
 installHorizontalCalendars();
 
 $('manageSearch').addEventListener('input',()=>{managePage=1;renderBillManagement()});$('manageCategory').addEventListener('change',()=>{managePage=1;renderBillManagement()});
+const sheet=$('paychecksSection'),fc=$('forecastToggle'),panel=$('forecastPanel');
+$('lockSlot').append($('budgetLockBar'));
+function drawForecast(rows){
+ const pair=$('forePair');pair.replaceChildren();pair.hidden=!rows.length;pair.style.display=rows.length?'grid':'none';
+ $('forecastToggle').classList.toggle('warn',rows.some(f=>f.left<0));
+ for(const f of rows){
+ const box=document.createElement('span'),pct=f.income>0?100*f.known/f.income:f.known>0?100:0;
+ box.className='foreCol'+(f.left<0?' loss':'');
+ box.style.setProperty('--spent',Math.max(0,Math.min(pct,100))+'%');
+ const date=f.p.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+ box.innerHTML='<span class="foreDate"><strong>'+date+'</strong><span>'+(f.income>0?Math.round(pct)+'% used':'No income')+'</span></span><span><b>'+money(Math.abs(f.left))+'</b><em>'+(f.left<0?'short':'left')+'</em></span><i aria-hidden="true"></i>'+(f.unknown?'<span class="unknown">'+f.unknown+' amount'+(f.unknown===1?'':'s')+' missing</span>':'');
+ pair.append(box)
+ }
+}
+let pageNo=0,fitFrame=0,activePop=null;
+function closePop(){if(activePop)activePop()}
+function popBill(title,node){
+ closePop();
+ const d=document.createElement('dialog'),marker=document.createComment('return'),head=document.createElement('header'),caption=document.createElement('strong'),done=document.createElement('button');
+ caption.textContent=title;done.textContent='Done';done.className='alt';head.append(caption,done);d.className='popBill';
+ node.before(marker);const hidden=node.hidden;node.hidden=false;d.append(head,node);document.body.append(d);
+ const restore=()=>{if(!d.isConnected)return;node.hidden=hidden;marker.replaceWith(node);d.remove();activePop=null;fc.setAttribute('aria-expanded','false');queueFit()};
+ activePop=()=>{d.close();restore()};done.onclick=activePop;d.onclose=restore;d.showModal()
+}
+fc.onclick=()=>{popBill('Paycheck forecast',panel);fc.setAttribute('aria-expanded','true')};
+function queueFit(){cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(fitBills)}
+function fitBills(){
+ if(!sheet.open)return;
+ const board=$('board'),pager=$('billPager'),drops=[...board.querySelectorAll('.drop')];
+ pager.hidden=true;
+ if(!drops.length)return;
+ const sets=drops.map(drop=>[...drop.querySelectorAll('.tile')]);
+ sets.flat().forEach(t=>t.hidden=false);
+ const sizes=sets.map(list=>list.map(t=>t.getBoundingClientRect().height+4));
+ const space=()=>drops.map(d=>board.getBoundingClientRect().bottom-d.getBoundingClientRect().top-8);
+ const room=space();
+ if(sizes.some((list,i)=>list.reduce((a,b)=>a+b,0)>room[i]))pager.hidden=false;
+ const limits=space();
+ const pages=sizes.map((list,i)=>{
+ let used=0,part=0;
+ return list.map(h=>{if(used&&used+h>limits[i]){used=0;part++}used+=h;return part})
+ });
+ const count=1+Math.max(0,...pages.flat());
+ pageNo=Math.min(count-1,Math.max(0,pageNo));
+ sets.forEach((list,i)=>list.forEach((t,j)=>t.hidden=pages[i][j]!==pageNo));
+ pager.hidden=count===1;$('prevBills').disabled=!pageNo;$('nextBills').disabled=pageNo>=count-1;
+ $('pageCount').textContent='Page '+(pageNo+1)+' of '+count;
+}
+$('prevBills').onclick=()=>{pageNo--;fitBills()};$('nextBills').onclick=()=>{pageNo++;fitBills()};
+new ResizeObserver(queueFit).observe(sheet.querySelector('.paycheck-accordion-body'));
+window.addEventListener('resize',queueFit);
+let grab=0;
+sheet.querySelector('summary').addEventListener('click',()=>grab=window.scrollY);
+sheet.ontoggle=()=>{if(sheet.open){pageNo=0;fitBills();$('exitBills').focus({preventScroll:true});$('board').scrollTop=0}else{sheet.querySelector('summary').focus({preventScroll:true});window.scrollTo(0,grab)}};
+$('exitBills').onclick=()=>sheet.open=false;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.open&&!document.querySelector('dialog[open]'))sheet.open=false});
+for(const id of ['earlier','later','backCurrent'])$(id).addEventListener('click',()=>{pageNo=0;queueFit()});
 migrateLocks();render();if(!s.payday)$('setupSection').open=true;
 })();
 </script><script>if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}</script></html>
