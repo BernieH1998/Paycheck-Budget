@@ -555,7 +555,14 @@ main{max-width:1100px!important}
 #board button.editPay[data-custom=true]{border-color:#609dfb;background:#19355c}
 dialog.onePay{color:#edf3ff;background:#18283e;border:1px solid #405777;border-radius:18px;width:min(355px,92vw);padding:20px}
 .onePay::backdrop{background:#040b19bb}.onePay h2{margin:0;font-size:20px}.onePay p{font-size:14px;line-height:1.45}.onePay form div{display:flex;gap:8px}.onePay button{min-height:44px;flex:auto}.onePay input{font-size:20px}.restorePay{width:100%;background:transparent;color:#9ec6ff;margin-top:6px}
-</style><div class="budget-lock-toast" id="budgetLockToast" role="status" aria-live="polite" hidden></div><main class="card-grid-app"><h1>Paycheck Budget <small style="font-size:11px">v1.44</small></h1>
+
+.backup-body .restorePane{display:grid;gap:12px;min-width:0;padding:15px 0;margin:12px 0 18px;border-block:1px solid #34506c}
+.backup-body label,.backup-body button,.backup-body select,.backup-body input{display:block;width:100%;max-width:100%;min-width:0;min-height:44px;font-size:16px}
+.backup-body label,.backup-body p{font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.backup-body #backupInfo{margin:0;color:#c4dcfa;white-space:pre-line}
+.backup-body #import:disabled{opacity:.55}
+.backup-body #reset{background:transparent;border:1px solid #904455;color:#ffb5bb}
+</style><div class="budget-lock-toast" id="budgetLockToast" role="status" aria-live="polite" hidden></div><main class="card-grid-app"><h1>Paycheck Budget <small style="font-size:11px">v1.45</small></h1>
 <div class="summary-flip-shell" id="summaryFlipShell"><div class="summary-flip-inner"><section class="cycle-overview flip-face flip-front" id="cycleOverview" aria-label="Current paycheck summary" aria-live="polite" role="button" tabindex="0" aria-pressed="false" title="Tap to see payday insights">
 <h2>Paycheck Summary <span class="flip-hint">Tap to flip ↻</span></h2><div class="cycle-overview-status">Current Pay Cycle</div><div class="cycle-overview-dates" id="overviewDates">Enter your payday to get started</div>
 <div class="cycle-overview-amounts"><div class="cycle-overview-line"><span>Total Income</span><strong id="overviewIncome">—</strong></div><div class="cycle-overview-line"><span>Total Bills</span><strong id="overviewBills">—</strong></div><div class="cycle-overview-line remaining"><span>Remaining</span><strong id="overviewRemaining">—</strong></div></div>
@@ -585,9 +592,16 @@ dialog.onePay{color:#edf3ff;background:#18283e;border:1px solid #405777;border-r
 
 
 
-<details class="panel collapsible" id="manageSection"><summary><span class="card-icon"><svg class="card-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span><span class="card-copy"><strong>Manage bills & backups</strong><span class="card-description">Edit, export or import your data</span></span><span class="card-arrow" aria-hidden="true"></span></summary><div class="section-content"><div class="bill-table-toolbar"><label class="bill-search-label">Search bills<input id="manageSearch" type="search" placeholder="Search by bill name" autocomplete="off"></label><label>Category<select id="manageCategory"><option value="all">All categories</option><option value="Credit Card">Credit cards</option><option value="Auto">Auto</option><option value="Internet">Internet</option><option value="Music">Music</option><option value="Student Loan">Student loan</option><option value="Utility">Utilities</option><option value="Housing">Housing</option></select></label></div><div id="manage" class="bill-table-wrap"></div><nav id="managePagination" class="bill-pagination" aria-label="Manage bills pages"></nav><details class="backup-subsection"><summary>Import, export &amp; backups <span class="backup-chevron">⌄</span></summary><div class="backup-body"><div class="fields"><label>Import file (JSON backup or CSV bill list)<input id="importfile" type="file" accept=".json,.csv,application/json,text/csv"></label><label>Import behavior<select id="importmode"><option value="merge">Merge with existing bills (skip duplicates)</option><option value="replace">Replace entire budget</option></select></label></div>
-<p><button id="import" type="button">Import bills</button> <button id="export" class="alt">Export backup</button> <button id="reset" class="danger">Clear all bills</button></p>
-<p class="muted">Your budget is stored on this device. Export backups regularly. CSV headers: name, amount, day, repeat, first (optional). JSON backups restore paycheck assignments and paid status when replacing. Export a backup before replacing. Locked paychecks are included in JSON backups; unlock them before changing global paycheck setup or bill definitions that affect locked dates.</p></div></details></div></details></main>
+<details class="panel collapsible" id="manageSection"><summary><span class="card-icon"><svg class="card-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span><span class="card-copy"><strong>Manage bills & backups</strong><span class="card-description">Edit, export or import your data</span></span><span class="card-arrow" aria-hidden="true"></span></summary><div class="section-content"><div class="bill-table-toolbar"><label class="bill-search-label">Search bills<input id="manageSearch" type="search" placeholder="Search by bill name" autocomplete="off"></label><label>Category<select id="manageCategory"><option value="all">All categories</option><option value="Credit Card">Credit cards</option><option value="Auto">Auto</option><option value="Internet">Internet</option><option value="Music">Music</option><option value="Student Loan">Student loan</option><option value="Utility">Utilities</option><option value="Housing">Housing</option></select></label></div><div id="manage" class="bill-table-wrap"></div><nav id="managePagination" class="bill-pagination" aria-label="Manage bills pages"></nav><details class="backup-subsection"><summary>Import, export &amp; backups <span class="backup-chevron">⌄</span></summary><div class="backup-body">
+<button id="export">Save full backup</button>
+<p>Includes paycheck setup, individual pay amounts, extra income, bills, paid marks, dates, order and locked history.</p>
+<div class="restorePane">
+<label>Choose backup or bill list<input id="importfile" type="file" accept=".json,.csv,application/json,text/csv"></label>
+<label>Import options<select id="importmode"><option value="auto">Auto-detect (recommended)</option><option value="merge">Add new bills only</option><option value="replace">Replace existing bills only</option></select></label>
+<p id="backupInfo" role="status">Full JSON backups restore the budget after confirmation. Bill lists add new bills only.</p>
+<button id="import" type="button" disabled>Choose a file first</button>
+</div>
+<button id="reset" class="danger">Clear all bills</button></div></details></div></details></main>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),storage='paycheck-budget-pwa-v1';
@@ -667,7 +681,7 @@ function capturePaycheck(pid){
  const items=isPaycheckLocked(pid)?[...byKey.values()]:itemsForPaycheck(pid);
  return {items:items.map(x=>({b:{...x.b},d:iso(x.d),k:x.k,amount:occurrenceAmount(x),paid:!!s.paid[x.k]}))};
 }
-function migrateLocks(){let changed=false;for(const pid of Object.keys(s.lockedPaychecks)){if(!Array.isArray(s.lockedPaychecks[pid]?.items)){s.lockedPaychecks[pid]=capturePaycheck(pid);changed=true}}if(changed)save()}
+function migrateLocks(persist=true){let changed=false;for(const pid of Object.keys(s.lockedPaychecks)){if(!Array.isArray(s.lockedPaychecks[pid]?.items)){s.lockedPaychecks[pid]=capturePaycheck(pid);changed=true}}if(changed&&persist)save()}
 let currentLockPids=[];
 function renderBudgetLock(pids,unpaidCount){
  const bar=$('budgetLockBar'),status=$('budgetLockStatus'),description=$('budgetLockDescription'),button=$('budgetLockToggle');
@@ -1087,41 +1101,77 @@ function normalizeBill(b){
  return {id:String(b.id||newId()),name:String(b.name).trim(),amount,day,repeat:normalizeRepeat(b.repeat),amountType:b.amountType==='variable'?'variable':'fixed',first:validDate(b.first||'')?b.first:'',effectiveFrom:validDate(b.effectiveFrom||'')?b.effectiveFrom:undefined}
 }
 function billIdentity(b){return [b.name.trim().toLowerCase(),b.day,b.repeat,b.first||''].join('|')}
-$('import').onclick=async()=>{
- const file=$('importfile').files[0];if(!file){notice('Choose a JSON or CSV file first.');return}
+const picker=$('importfile'),mode=$('importmode'),info=$('backupInfo'),go=$('import');
+let pending=null;
+function describeBackup(b){
+ const count=x=>Object.keys(x||{}).length;
+ const label=(n,name)=>n+' '+name+(n===1?'':'s');
+ return [label(b.bills.length,'bill'),label(Object.values(b.paid||{}).filter(Boolean).length,'paid mark'),label(count(b.occurrenceAmounts),'bill amount'),label(count(b.payOverrides),'adjusted check'),label(count(b.lockedPaychecks),'locked check')].join(' · ');
+}
+function showAction(){
+ go.disabled=!pending;
+ if(!pending){go.textContent='Choose a file first';return}
+ const {full,incoming}=pending;
+ const restore=full&&mode.value==='auto',replace=mode.value==='replace';
+ go.textContent=restore?'Restore full budget':replace?'Replace bills only':'Add new bills only';
+ info.textContent=restore?'Full backup · '+(full.payday||'No payday set')+' · '+(full.income===''?'Pay not set':money(full.income))+' usual pay\n'+describeBackup(full)+'\nRestoring replaces the current budget on this device.':replace?'Replaces bills and clears paid marks, bill amounts and assignments. Paycheck settings stay unchanged.':'Adds new bills and skips duplicates. Paycheck setup, paid marks and individual amounts will not be imported.';
+}
+mode.onchange=showAction;
+picker.onchange=async()=>{
+ const file=picker.files[0];pending=null;mode.value='auto';showAction();info.textContent='';
+ if(!file)return;
  try{
-  const content=await file.text();let incoming,full=null;
+  const content=(await file.text()).replace(/^\uFEFF/,'');if(file!==picker.files[0])return;
+  let incoming,full=null;
   if(file.name.toLowerCase().endsWith('.csv'))incoming=parseCSV(content);
   else{
    const parsed=JSON.parse(content);
    if(Array.isArray(parsed))incoming=parsed;
-   else if(parsed&&Array.isArray(parsed.bills)){incoming=parsed.bills;full=parsed}
-   else throw Error('JSON must be a budget backup with a bills array, or an array of bills')
+   else if(parsed&&Array.isArray(parsed.bills)){
+    incoming=parsed.bills;
+    if(['payday','income','freq','paid','assign','occurrenceAmounts','payOverrides','lockedPaychecks'].some(k=>Object.hasOwn(parsed,k))){
+     full=parsed;
+     if(!Object.hasOwn(full,'income')||!Object.hasOwn(full,'payday')||!['14','7','month'].includes(String(full.freq))||(full.payday!==''&&!validDate(full.payday))||!Number.isFinite(Number(full.income))||full.income==null)throw Error('Incomplete paycheck setup. Choose the original JSON backup.');
+     for(const key of ['assign','paid','order','occurrenceAmounts','bonuses','lockedPaychecks','payOverrides'])if(key in full&&(!full[key]||typeof full[key]!=='object'||Array.isArray(full[key])))throw Error('Invalid backup section: '+key);
+     if(Object.values(full.order||{}).some(v=>!Array.isArray(v))||Object.keys(cleanPay(full.payOverrides)).length!==Object.keys(full.payOverrides||{}).length)throw Error('Invalid paycheck records.');
+     if(incoming.some(b=>!b.id)||new Set(incoming.map(b=>String(b.id))).size!==incoming.length)throw Error('Missing or duplicate bill IDs.');
+    }
+   }else throw Error('Choose a JSON budget backup or bill list.');
   }
-  incoming=incoming.map(normalizeBill);
-  const mode=$('importmode').value;
-  if(mode==='replace'){
-   if(hasBudgetLocks())throw Error('Unlock your protected paychecks before replacing the budget.');
-   if(!confirm('Replace your current budget with '+incoming.length+' imported bills? Export a backup first if needed.'))return;
+  pending={incoming:incoming.map(normalizeBill),full};showAction();
+ }catch(e){pending=null;showAction();info.textContent='Cannot read backup. '+e.message}
+};
+go.onclick=()=>{
+ if(!pending)return;
+ const {incoming}=pending,full=mode.value==='auto'?pending.full:null;
+ const previous=s;
+ try{
+  if(full||mode.value==='replace'){
+   if(hasBudgetLocks())throw Error('Unlock your current protected paychecks before replacing this budget.');
+   if(!confirm(full?'Restore the full budget?\n'+describeBackup(full)+'\nThis replaces your current budget, including changes made since the backup. Save a separate backup first if needed.':'Replace all bills and clear their amounts, assignments and paid marks?'))return;
    if(full){
     s={payOverrides:cleanPay(full.payOverrides),payday:validDate(full.payday||'')?full.payday:'',income:full.income??'',freq:['7','14','month'].includes(String(full.freq))?String(full.freq):'14',bills:incoming,assign:full.assign&&typeof full.assign==='object'?full.assign:{},paid:full.paid&&typeof full.paid==='object'?full.paid:{},order:full.order&&typeof full.order==='object'?full.order:{},occurrenceAmounts:full.occurrenceAmounts&&typeof full.occurrenceAmounts==='object'?full.occurrenceAmounts:{},bonuses:full.bonuses&&typeof full.bonuses==='object'?full.bonuses:{},billHistory:Array.isArray(full.billHistory)?full.billHistory.map(h=>({bill:normalizeBill(h.bill),until:h.until})).filter(h=>validDate(h.until)):[],lockedPaychecks:full.lockedPaychecks&&typeof full.lockedPaychecks==='object'&&!Array.isArray(full.lockedPaychecks)?full.lockedPaychecks:{}};
    }else{s={...s,bills:incoming,assign:{},paid:{},order:{},occurrenceAmounts:{},billHistory:[]}}
-   notice('✓ Replaced budget with '+incoming.length+' bills.');
+   offset=0;selectedMonth=selectedPayday=null;bulkSelected.clear();moving=expandedTile=null;clearForm();managePage=1;
   }else{
-   const identities=new Set(s.bills.map(billIdentity)),ids=new Set(s.bills.map(b=>b.id));let added=0;
+   s={...s,bills:s.bills.slice()};const identities=new Set(s.bills.map(billIdentity)),ids=new Set(s.bills.map(b=>b.id));let added=0;
    for(const b of incoming){
     const identity=billIdentity(b);if(identities.has(identity))continue;
     if(ids.has(b.id))b.id=newId();
     b.effectiveFrom=b.effectiveFrom||historyCutoff();s.bills.push(b);identities.add(identity);ids.add(b.id);added++;
    }
-   notice('✓ Imported '+added+' new bills; skipped '+(incoming.length-added)+' duplicates. Existing paycheck assignments were preserved.');
+   info.textContent='Added '+added+' bills. Skipped '+(incoming.length-added)+' duplicates.';
   }
-  normalizeHistory();migrateLocks();save();render();$('importfile').value='';
- }catch(e){notice('Import failed: '+e.message)}
+  normalizeHistory();migrateLocks(false);render();
+  localStorage.setItem(storage,JSON.stringify(s));
+  if(full){info.textContent='Restored full budget. '+describeBackup(s);$('setupSection').open=!s.payday;}
+  else if(mode.value==='replace')info.textContent='Replaced bills only.';
+  pending=null;picker.value='';mode.value='auto';showAction();notice(info.textContent);
+ }catch(e){s=previous;render();info.textContent='Import failed. '+e.message;notice(info.textContent)}
 };
 
 $('reset').onclick=()=>{if(hasBudgetLocks()){notice('Unlock all protected paychecks before clearing your budget.');return}if(confirm('Delete all your saved bills?')){s={payday:'',income:'',freq:'14',bills:[],assign:{},paid:{},order:{},occurrenceAmounts:{},bonuses:{},lockedPaychecks:{},billHistory:[]};bulkSelected.clear();save();render()}};
-$('export').onclick=()=>{let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));a.href=url;a.download='paycheck-budget-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)};
+$('export').onclick=()=>{let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));a.href=url;a.download='paycheck-budget-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json' ;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)};
 
 function installHorizontalCalendars(){
  for(const id of ['payday','first']){
