@@ -549,7 +549,13 @@ main{max-width:1100px!important}
 .flip-back .three-payday-row{gap:5px!important}
 @media(max-width:700px){.summary-flip-shell{height:278px}.flip-hint{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.summary-flip-inner{transition:none}}
-</style><div class="budget-lock-toast" id="budgetLockToast" role="status" aria-live="polite" hidden></div><main class="card-grid-app"><h1>Paycheck Budget <small style="font-size:11px">v1.43</small></h1>
+
+#board button.editPay{display:grid;grid-template-columns:1fr auto;align-items:center;width:100%;text-align:left;background:#122139;color:#eef5ff;border:1px solid #3c5475;padding:7px!important;gap:3px;min-height:48px;margin:5px 0}
+.editPay span{grid-column:1/-1;font-size:11px;color:#bed0e8}.editPay b{font-size:clamp(12px,3.3vw,16px);overflow-wrap:anywhere}.editPay small{color:#93beff;font-size:11px}
+#board button.editPay[data-custom=true]{border-color:#609dfb;background:#19355c}
+dialog.onePay{color:#edf3ff;background:#18283e;border:1px solid #405777;border-radius:18px;width:min(355px,92vw);padding:20px}
+.onePay::backdrop{background:#040b19bb}.onePay h2{margin:0;font-size:20px}.onePay p{font-size:14px;line-height:1.45}.onePay form div{display:flex;gap:8px}.onePay button{min-height:44px;flex:auto}.onePay input{font-size:20px}.restorePay{width:100%;background:transparent;color:#9ec6ff;margin-top:6px}
+</style><div class="budget-lock-toast" id="budgetLockToast" role="status" aria-live="polite" hidden></div><main class="card-grid-app"><h1>Paycheck Budget <small style="font-size:11px">v1.44</small></h1>
 <div class="summary-flip-shell" id="summaryFlipShell"><div class="summary-flip-inner"><section class="cycle-overview flip-face flip-front" id="cycleOverview" aria-label="Current paycheck summary" aria-live="polite" role="button" tabindex="0" aria-pressed="false" title="Tap to see payday insights">
 <h2>Paycheck Summary <span class="flip-hint">Tap to flip ↻</span></h2><div class="cycle-overview-status">Current Pay Cycle</div><div class="cycle-overview-dates" id="overviewDates">Enter your payday to get started</div>
 <div class="cycle-overview-amounts"><div class="cycle-overview-line"><span>Total Income</span><strong id="overviewIncome">—</strong></div><div class="cycle-overview-line"><span>Total Bills</span><strong id="overviewBills">—</strong></div><div class="cycle-overview-line remaining"><span>Remaining</span><strong id="overviewRemaining">—</strong></div></div>
@@ -744,7 +750,7 @@ $('reportNext').onclick=()=>shiftReportMonth(1);
 function renderFinance(){
  const status=$('forecastStatus'),rows=$('forecastRows');status.replaceChildren();rows.replaceChildren();
  const pays=dates(),today=new Date();today.setHours(12,0,0,0);
- if(!pays.length||s.income===''||!Number.isFinite(Number(s.income))){status.textContent='Set your next payday and take-home pay to see your forecast.';renderMonthlyReport();return}
+ if(!pays.length){status.textContent='Set your next payday and take-home pay to see your forecast.';renderMonthlyReport();return}
  let anchor=pays.findIndex((p,i)=>p<=today&&pays[i+1]>today);if(anchor<0)anchor=pays.findIndex(p=>p>=today);anchor=Math.max(0,anchor);
  const selectedIndices=selectedMonth?pays.map((p,i)=>monthKey(p)===selectedMonth?i:-1).filter(i=>i>=0):[];
  let first=selectedIndices.length?selectedIndices[0]:Math.max(0,Math.min(pays.length-4,anchor+offset));
@@ -757,7 +763,8 @@ function renderFinance(){
   const items=itemsForPaycheck(pid);
   let known=0,unknown=0;
   for(const x of items){const a=occurrenceAmount(x);if(a===null||a===''||!Number.isFinite(Number(a)))unknown++;else known+=Number(a)}
-  const income=Number(s.income)+Number(s.bonuses[pid]||0);
+  if(payFor(pid)===''){status.textContent='Enter take-home pay for both dates to see the forecast.';renderMonthlyReport();return}
+  const income=Number(payFor(pid))+Number(s.bonuses[pid]||0);
   forecast.push({p,income,known,left:income-known,unknown});
  }
  const deficit=forecast.filter(f=>f.left<0);
@@ -910,7 +917,7 @@ function renderCycleOverview(){
    if(occurrencePaid(x))totalPaid++;
   }
  }
- const totalIncome=s.income===''?null:Number(s.income)*2+extra;
+ const bases=[payFor(iso(start)),payFor(iso(next))];const totalIncome=bases.includes('')?null:Number(bases[0])+Number(bases[1])+extra;
  incomeText.textContent=totalIncome===null?'Not set':money(totalIncome);
  billsText.textContent=money(totalBills);
  const remaining=totalIncome===null?null:totalIncome-totalBills;
@@ -920,6 +927,28 @@ function renderCycleOverview(){
  const percent=seen.size?Math.round(totalPaid/seen.size*100):0;
  percentText.textContent=percent+'%';fill.style.width=percent+'%';progress.setAttribute('aria-valuenow',String(percent));
  note.hidden=missing===0;note.textContent=missing+' bill'+(missing===1?' has':'s have')+' no amount entered and '+(missing===1?'is':'are')+' excluded from totals.';
+}
+
+function cleanPay(obj){return Object.fromEntries(Object.entries(obj||{}).filter(([k,v])=>validDate(k)&&Number.isFinite(v)&&v>=0))}
+function payFor(pid){return s.payOverrides?.[pid]??s.income}
+function payButton(pid,p,locked){
+ const btn=document.createElement('button'),custom=s.payOverrides?.[pid]!=null;
+ btn.className='editPay';btn.disabled=locked;btn.dataset.custom=custom;
+ btn.innerHTML='<span>'+(custom?'Adjusted pay':'Take-home pay')+'</span><b>'+ (payFor(pid)===''?'Set amount':money(payFor(pid)))+'</b>'+(locked?'':'<small>Edit</small>');
+ btn.setAttribute('aria-label',(locked?'Locked':'Edit')+' paycheck '+pid+' '+money(payFor(pid)));
+ btn.onclick=()=>{
+ if(isPaycheckLocked(pid))return;
+ const d=document.createElement('dialog');d.className='onePay';
+ d.innerHTML='<form><h2>Paycheck · '+fmt(p)+'</h2><p>Only this payday changes. Extra income is added separately.</p><label>Take-home pay ($)<input type="number" step="0.01" inputmode="decimal" min="0" required autofocus></label><p>Usual pay · '+money(s.income)+'</p><div><button type="button" class="alt">Cancel</button><button>Save amount</button></div><button type="button" class="restorePay">Use usual pay</button></form>';
+ document.body.append(d);const input=d.querySelector('input'),reset=d.querySelector('.restorePay');
+ input.value=payFor(pid);reset.hidden=!custom;
+ d.onclose=()=>d.remove();d.querySelector('.alt').onclick=()=>d.close();
+ function commit(clear){if(isPaycheckLocked(pid)){d.close();lockedNotice();return}
+ s.payOverrides??={};if(clear)delete s.payOverrides[pid];else s.payOverrides[pid]=input.valueAsNumber;
+ d.close();save();render()}
+ reset.onclick=()=>commit(true);d.querySelector('form').onsubmit=e=>{e.preventDefault();commit(false)};
+ d.showModal();input.select()
+ };return btn
 }
 function render(){
 renderCycleOverview();
@@ -959,8 +988,8 @@ if(locked){const pill=document.createElement('span');pill.className='budget-lock
 let total=items.reduce((n,x)=>n+(Number(occurrenceAmount(x))||0),0);
 let bonus=Number(s.bonuses[pid]||0); // Per-paycheck only; no automatic quarterly recurrence
 let sum=document.createElement('div');sum.className='summary';
-sum.innerHTML='';const summaryLabel=document.createElement('span');summaryLabel.textContent='Bills '+money(total)+' · Extra '+money(bonus);const remainingLabel=document.createElement('strong');remainingLabel.textContent='Left '+(s.income===''?'—':money(Number(s.income)+bonus-total));if(s.income!==''&&Number(s.income)+bonus-total<0)remainingLabel.className='shortfall';sum.append(summaryLabel,remainingLabel);
-card.append(h,sum);
+sum.innerHTML='';const summaryLabel=document.createElement('span');summaryLabel.textContent='Bills '+money(total)+' · Extra '+money(bonus);const remainingLabel=document.createElement('strong');remainingLabel.textContent='Left '+(payFor(pid)===''?'—':money(Number(payFor(pid))+bonus-total));if(payFor(pid)!==''&&Number(payFor(pid))+bonus-total<0)remainingLabel.className='shortfall';sum.append(summaryLabel,remainingLabel);
+card.append(h,payButton(pid,p,locked),sum);
 let tools=document.createElement('div');tools.className='pay-tools';
 let bonusBtn=document.createElement('button');bonusBtn.className='alt';bonusBtn.textContent='Extra income';
 let bonusEditor=document.createElement('div');bonusEditor.className='extra-income-editor';bonusEditor.hidden=true;
@@ -1075,7 +1104,7 @@ $('import').onclick=async()=>{
    if(hasBudgetLocks())throw Error('Unlock your protected paychecks before replacing the budget.');
    if(!confirm('Replace your current budget with '+incoming.length+' imported bills? Export a backup first if needed.'))return;
    if(full){
-    s={payday:validDate(full.payday||'')?full.payday:'',income:full.income??'',freq:['7','14','month'].includes(String(full.freq))?String(full.freq):'14',bills:incoming,assign:full.assign&&typeof full.assign==='object'?full.assign:{},paid:full.paid&&typeof full.paid==='object'?full.paid:{},order:full.order&&typeof full.order==='object'?full.order:{},occurrenceAmounts:full.occurrenceAmounts&&typeof full.occurrenceAmounts==='object'?full.occurrenceAmounts:{},bonuses:full.bonuses&&typeof full.bonuses==='object'?full.bonuses:{},billHistory:Array.isArray(full.billHistory)?full.billHistory.map(h=>({bill:normalizeBill(h.bill),until:h.until})).filter(h=>validDate(h.until)):[],lockedPaychecks:full.lockedPaychecks&&typeof full.lockedPaychecks==='object'&&!Array.isArray(full.lockedPaychecks)?full.lockedPaychecks:{}};
+    s={payOverrides:cleanPay(full.payOverrides),payday:validDate(full.payday||'')?full.payday:'',income:full.income??'',freq:['7','14','month'].includes(String(full.freq))?String(full.freq):'14',bills:incoming,assign:full.assign&&typeof full.assign==='object'?full.assign:{},paid:full.paid&&typeof full.paid==='object'?full.paid:{},order:full.order&&typeof full.order==='object'?full.order:{},occurrenceAmounts:full.occurrenceAmounts&&typeof full.occurrenceAmounts==='object'?full.occurrenceAmounts:{},bonuses:full.bonuses&&typeof full.bonuses==='object'?full.bonuses:{},billHistory:Array.isArray(full.billHistory)?full.billHistory.map(h=>({bill:normalizeBill(h.bill),until:h.until})).filter(h=>validDate(h.until)):[],lockedPaychecks:full.lockedPaychecks&&typeof full.lockedPaychecks==='object'&&!Array.isArray(full.lockedPaychecks)?full.lockedPaychecks:{}};
    }else{s={...s,bills:incoming,assign:{},paid:{},order:{},occurrenceAmounts:{},billHistory:[]}}
    notice('✓ Replaced budget with '+incoming.length+' bills.');
   }else{
